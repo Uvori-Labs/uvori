@@ -1,0 +1,6 @@
+[
+  {"name":"lighthouse","address":"L2TExMFKdjpN9kozasaurPirfHy9P8sbXoAN1qA3S95","slot":294179293,"sha256":"a89179ae024ac36aa5fc308251caa84cd0a3390ae66d8523514004a86d5148bb"},
+  {"name":"floor","address":"SLDwNtfXVRXuW29kMWLkvs8QX6xkdg8qjPuV6WQ25Hb","slot":422252040,"sha256":"bcffa3336a92373950c36b17f8d2dec9ae09ffe906dbc76c5006f227c1b13a49"},
+  {"name":"deadline","address":"SLDyTxMbunLA51WADZKpXNZ49mFnhsPxtZSp4Rbr4ja","slot":421639916,"sha256":"04b8eccbfdf916adc9175dcbe3410f95e50868ade8347d4b951cac20289e270a"},
+  {"name":"swig","address":"swigypWHEksbC64pWKwah1WTeh9JXwx8H1rJHLdbQMB","slot":486374938,"sha256":"b0e43410e86248fa5309929469892efc2f7737162c9ea6c50e095a08aae4ca9d"}
+]

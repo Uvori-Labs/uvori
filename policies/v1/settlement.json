@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "kind": "maxSpend",
+      "asset": { "kind": "sol", "account": "9hSR6S7WPtxmTojgo6GG3k4yDPecgJY292j7xrsUGWBu" },
+      "before": "2000000000",
+      "amount": "100000000"
+    },
+    {
+      "kind": "minReceive",
+      "asset": {
+        "kind": "spl",
+        "account": "EdmxWPmx2WH6WgFfTdu9xfkYf3k1g5wD1zccTVySEEh1",
+        "mint": "AKkzLhjhyFtM9j7WAhbaqYpFe49cXeJBg2kzLRC2PnNa",
+        "owner": "9hSR6S7WPtxmTojgo6GG3k4yDPecgJY292j7xrsUGWBu"
+      },
+      "before": "2000",
+      "amount": "100"
+    }
+  ]
+}
