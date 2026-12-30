@@ -10,7 +10,10 @@
   },
   "bugs": "https://github.com/Uvori-Labs/uvori/issues",
   "homepage": "https://github.com/Uvori-Labs/uvori#readme",
-  "private": true,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.18"

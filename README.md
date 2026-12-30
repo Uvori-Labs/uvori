@@ -1,9 +1,9 @@
-![UVORI — Don’t predict outcomes. Enforce them.](brand/uvori/citron/social/github-readme.png)
+![UVORI — Don’t predict outcomes. Enforce them.](https://raw.githubusercontent.com/Uvori-Labs/uvori/v0.2.0/brand/uvori/citron/social/github-readme.png)
 
 # UVORI · Solana transaction policies
 
 [![CI](https://github.com/Uvori-Labs/uvori/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Uvori-Labs/uvori/actions/workflows/test.yml)
-[Apache 2.0](LICENSE) · [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+[Apache 2.0](https://github.com/Uvori-Labs/uvori/blob/main/LICENSE) · [Architecture](https://github.com/Uvori-Labs/uvori/blob/main/ARCHITECTURE.md) · [Security](https://github.com/Uvori-Labs/uvori/blob/main/SECURITY.md) · [Contributing](https://github.com/Uvori-Labs/uvori/blob/main/CONTRIBUTING.md)
 
 UVORI turns a policy and a proposed Solana transaction into an **unsigned message with
 on-chain checks**. If you require at least 100 tokens and the operation delivers 99,
@@ -16,12 +16,30 @@ the final balance check fails and the transaction rolls back. Network fees may s
   [offline MCP tools](#mcp-over-stdio). The [Jupiter adapter](#jupiter-swap-v2) is separate.
 
 > **Experimental, unaudited.** Use isolated test assets. A signer with unrestricted
-> authority can choose a different message. See [the security boundaries](SECURITY.md).
+> authority can choose a different message. See [the security boundaries](https://github.com/Uvori-Labs/uvori/blob/main/SECURITY.md).
 > No wallet, token, API key or hosted service is needed to try the compiler.
+
+## Install the SDK
+
+Use Node.js 22.18+ (tested on Node 24) and ES modules. In a consumer project:
+
+```sh
+npm install @uvori/sdk
+npx uvori example receive | npx uvori compile -
+```
+
+The example compiles an unsigned settlement. Look for a receipt floor of `2100`:
+the account starts with `2000` raw units and must gain at least `100`. Inspect
+`steps`, `coverage` and `signers` before passing any message to a wallet.
+
+The package includes `@uvori/sdk`, `@uvori/sdk/agent`, `@uvori/sdk/jupiter` and
+the `uvori` and `uvori-mcp` executables. Compilation needs neither Python nor a
+blockchain connection. To reproduce execution in LiteSVM, use the source checkout.
 
 ## Try the compiler
 
-Use Node 24. `@uvori/sdk` is the local package name, not a published npm dependency.
+Build from source for development, VM scenarios and the tests. All `node dist/...`
+commands below assume this checkout.
 
 ```sh
 git clone https://github.com/Uvori-Labs/uvori.git
@@ -30,10 +48,6 @@ npm ci --ignore-scripts
 npm run build
 node dist/cli.js example receive | node dist/cli.js compile -
 ```
-
-Inspect `constraints`, `steps`, `coverage` and `signers` in the output. Compilation
-requires neither Python nor a blockchain connection. To observe actual rollback,
-install the test runtime below.
 
 ## Run the local VM
 
@@ -66,7 +80,7 @@ npm.cmd run bench
 
 Only fixture installation needs a mainnet RPC, via `getMultipleAccounts`. `tools/fixtures.mjs`
 resolves ProgramData, checks the loader and pins the executable bytes against
-[the manifest](fixtures/programs.json). The VM rechecks SHA-256 before loading.
+[the manifest](https://github.com/Uvori-Labs/uvori/blob/main/fixtures/programs.json). The VM rechecks SHA-256 before loading.
 If a program is upgraded, restore the reviewed binary or review the new build;
 do not auto-update the manifest. `node tools/fixtures.mjs --inspect` prints current
 digests without accepting them. Existing pinned fixtures and all VM tests run offline.
@@ -84,7 +98,7 @@ instructions, not a live DEX swap. No prices, oracles or model inference are inv
 `expiry`, `delegate`, `authority`. Amounts are raw units; `reserve` takes lamports,
 `expiry` takes transfer units and an inclusive slot (VM slot 100). Authority scenarios
 take no amounts. `bench` reports measured CU and serialized sizes, not mainnet estimates.
-See [reference measurements](ARCHITECTURE.md#regression-measurements) or download
+See [reference measurements](https://github.com/Uvori-Labs/uvori/blob/main/ARCHITECTURE.md#regression-measurements) or download
 the benchmark JSON from a successful [CI run](https://github.com/Uvori-Labs/uvori/actions/workflows/test.yml).
 
 ## SDK (Node, ESM)
@@ -131,7 +145,7 @@ program owner and base64 data), `feePayer`, `blockhash`, `lastValidBlockHeight`.
 `grant` contains `issuer`, `recipient`, `totalLamports`, `durationSlots`. Role IDs are
 numbers; quantities and slots are decimal strings. `walletBalance` is the separate
 Swig **system account** balance. Session duration does not reset the role budget.
-See [the complete offline lifecycle](tests/agent.test.mjs) and `node --test tests/agent.test.mjs`
+See [the complete offline lifecycle](https://github.com/Uvori-Labs/uvori/blob/main/tests/agent.test.mjs) and `node --test tests/agent.test.mjs`
 after build. `node dist/cli.js agent-payment <file.json|->` exposes only step 3.
 
 ## Jupiter Swap v2
@@ -153,11 +167,12 @@ and cluster v1 support, fees, current state and compute/trace limits separately.
 
 ## MCP over stdio
 
-Point the local MCP client at `node` with the **absolute** path to `dist/mcp.js`
-as its only argument after building. Avoid npm banners on the protocol stream.
+Point the local MCP client at `node` with the **absolute** path to
+`node_modules/@uvori/sdk/dist/mcp.js` after installation, or `dist/mcp.js` in a built
+source checkout. Use the checkout with its VM setup for `uvori_run`.
 
 ```json
-{"mcpServers":{"uvori":{"command":"node","args":["/absolute/path/to/dist/mcp.js"]}}}
+{"mcpServers":{"uvori":{"command":"node","args":["/absolute/path/to/node_modules/@uvori/sdk/dist/mcp.js"]}}}
 ```
 
 `uvori_example`, `uvori_validate`, `uvori_compile`, `uvori_verify`, `uvori_run`,
@@ -169,8 +184,8 @@ administration, broadcast, file paths or custom RPC URLs are exposed through MCP
 
 ## Input contract
 
-See the [settlement](policies/v1/settlement.json), [reserve](policies/v1/sol-reserve.json)
-and [authority](policies/v1/spl-authority.json) fixtures. Run `node dist/cli.js example receive`
+See the [settlement, reserve and authority fixtures](https://github.com/Uvori-Labs/uvori/tree/main/policies/v1).
+Run `node dist/cli.js example receive`
 for a complete `{ policy, draft }` request. Monetary quantities, slots, heights and
 snapshots are unsigned base-10 u64 strings, not JS numbers, UI decimals or tickers.
 All rules are required. Unknown fields, unsupported methods, overflows and conflicting
@@ -215,7 +230,7 @@ or an execution error. A successfully reproduced guard rejection is a valid expe
 
 ## Contributing and licensing
 
-See [architecture and extension points](ARCHITECTURE.md) and the
-[contribution guide](CONTRIBUTING.md). UVORI source is licensed under
-[Apache 2.0](LICENSE). External programs fetched for local testing are not
+See [architecture and extension points](https://github.com/Uvori-Labs/uvori/blob/main/ARCHITECTURE.md) and the
+[contribution guide](https://github.com/Uvori-Labs/uvori/blob/main/CONTRIBUTING.md). UVORI source is licensed under
+[Apache 2.0](https://github.com/Uvori-Labs/uvori/blob/main/LICENSE). External programs fetched for local testing are not
 redistributed here and remain subject to their respective licenses.
