@@ -19,17 +19,11 @@ the final balance check fails and the transaction rolls back. Network fees may s
 > authority can choose a different message. See [the security boundaries](https://github.com/Uvori-Labs/uvori/blob/main/SECURITY.md).
 > No wallet, token, API key or hosted service is needed to try the compiler.
 
-## Official mint
+## Community token
 
-The UVORI community token on Solana is `$UVRI`.
-
-```
-BuhXGh8JDnLpQcb5p9mtexY17Ske26E1yL9FmE82pump
-```
-
-Verify the full address on [uvorilabs.com/token](https://uvorilabs.com/token). A matching
-name or symbol is not enough. Holding the token is not required to compile, test or
-run the SDK.
+The planned ticker is `$UVORI`. No official mint is published. Check
+[uvorilabs.com/token](https://uvorilabs.com/token) before trusting any listing.
+Holding a token is not required to compile, test or run the SDK.
 
 ## Install the SDK
 
